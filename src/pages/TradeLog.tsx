@@ -232,6 +232,12 @@ const TradeLog = () => {
           <div className="flex h-40 items-center justify-center text-sm text-muted-foreground">No {filter === "all" ? "" : filter} positions found.</div>
         )}
       </section>
+
+      <TradeJournalDialog
+        trade={trades.find((t) => t.id === journalTradeId) ?? null}
+        open={Boolean(journalTradeId)}
+        onOpenChange={(o) => !o && setJournalTradeId(null)}
+      />
     </div>
   );
 };
