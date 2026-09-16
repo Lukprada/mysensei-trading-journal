@@ -132,7 +132,8 @@ const TradeLog = () => {
                       initial={{ opacity: 0, y: 5 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: Math.min(index * 0.025, 0.3), duration: 0.25 }}
-                      className="group transition-colors hover:bg-secondary/25"
+                      onClick={() => setJournalTradeId(trade.id)}
+                      className="group cursor-pointer transition-colors hover:bg-secondary/25"
                     >
                       <td className="relative px-6 py-4 whitespace-nowrap">
                         <span className={`absolute inset-y-3 left-0 w-0.5 rounded-r ${isWin ? "bg-profit" : "bg-loss"}`} />
