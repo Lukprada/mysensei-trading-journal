@@ -149,7 +149,7 @@ const TradeLog = () => {
                             type="button"
                             variant="link"
                             size="sm"
-                            onClick={() => setExpandedKey(isExpanded ? null : bundle.key)}
+                            onClick={(e) => { e.stopPropagation(); setExpandedKey(isExpanded ? null : bundle.key); }}
                             className="mt-1 h-auto p-0 text-[10px] font-semibold uppercase text-primary"
                           >
                             <Layers className="mr-1.5 h-3 w-3" />
