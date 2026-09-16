@@ -24,7 +24,7 @@ const TradeLog = () => {
   const { trades, deleteTrade } = useTrading();
   const navigate = useNavigate();
   const [filter, setFilter] = useState<"all" | "wins" | "losses">("all");
-  const [openJournalKey, setOpenJournalKey] = useState<string | null>(null);
+  const [journalTradeId, setJournalTradeId] = useState<string | null>(null);
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   const bundles = useMemo(() => buildTradeBundles(trades), [trades]);
