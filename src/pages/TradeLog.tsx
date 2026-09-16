@@ -179,17 +179,16 @@ const TradeLog = () => {
                             type="button"
                             variant={hasJournal ? "secondary" : "outline"}
                             size="sm"
-                            onClick={() => setOpenJournalKey(isOpen ? null : bundle.key)}
+                            onClick={(e) => { e.stopPropagation(); setJournalTradeId(trade.id); }}
                             className="h-8 min-w-24 rounded text-[10px] font-semibold uppercase"
                           >
                             {hasJournal ? <BookOpen className="mr-1.5 h-3.5 w-3.5" /> : <PenLine className="mr-1.5 h-3.5 w-3.5" />}
                             {hasJournal ? "Journal" : "Write"}
-                            <ChevronDown className={`ml-1 h-3 w-3 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={() => navigate(`/trade/${trade.id}`)} aria-label={`View ${trade.asset} trade`}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={(e) => { e.stopPropagation(); navigate(`/trade/${trade.id}`); }} aria-label={`View ${trade.asset} trade`}>
                             <Eye className="h-3.5 w-3.5" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-loss" onClick={() => deleteTrade(trade.id)} aria-label={`Delete ${trade.asset} trade`}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-loss" onClick={(e) => { e.stopPropagation(); deleteTrade(trade.id); }} aria-label={`Delete ${trade.asset} trade`}>
                             <Trash2 className="h-3.5 w-3.5" />
                           </Button>
                         </div>
