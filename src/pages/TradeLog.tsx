@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useMemo, Fragment } from "react";
-import { TradeJournalPanel } from "@/components/TradeJournalPanel";
+import { TradeJournalDialog } from "@/components/journal/TradeJournalDialog";
 import { buildTradeBundles } from "@/lib/tradeBundle";
 
 const TradeLog = () => {
