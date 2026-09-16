@@ -221,15 +221,6 @@ const TradeLog = () => {
                       ))}
                     </AnimatePresence>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.tr key={`${bundle.key}-journal`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-background/45">
-                          <td colSpan={7} className="border-y border-primary/20 px-6 py-6">
-                            <TradeJournalPanel trade={trade} />
-                          </td>
-                        </motion.tr>
-                      )}
-                    </AnimatePresence>
                   </Fragment>
                 );
               })}
