@@ -121,7 +121,7 @@ const TradeLog = () => {
             <tbody className="divide-y divide-border/50">
               {filtered.map((bundle, index) => {
                 const trade = bundle.primary;
-                const isOpen = openJournalKey === bundle.key;
+                const isOpen = journalTradeId === trade.id;
                 const isExpanded = expandedKey === bundle.key;
                 const hasJournal = Boolean(trade.journalNotes?.trim() || trade.tradingviewLinks?.length);
                 const isWin = bundle.totalPnl >= 0;
