@@ -17,14 +17,14 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useMemo, Fragment } from "react";
-import { TradeJournalPanel } from "@/components/TradeJournalPanel";
+import { TradeJournalDialog } from "@/components/journal/TradeJournalDialog";
 import { buildTradeBundles } from "@/lib/tradeBundle";
 
 const TradeLog = () => {
   const { trades, deleteTrade } = useTrading();
   const navigate = useNavigate();
   const [filter, setFilter] = useState<"all" | "wins" | "losses">("all");
-  const [openJournalKey, setOpenJournalKey] = useState<string | null>(null);
+  const [journalTradeId, setJournalTradeId] = useState<string | null>(null);
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   const bundles = useMemo(() => buildTradeBundles(trades), [trades]);
@@ -121,7 +121,7 @@ const TradeLog = () => {
             <tbody className="divide-y divide-border/50">
               {filtered.map((bundle, index) => {
                 const trade = bundle.primary;
-                const isOpen = openJournalKey === bundle.key;
+                const isOpen = journalTradeId === trade.id;
                 const isExpanded = expandedKey === bundle.key;
                 const hasJournal = Boolean(trade.journalNotes?.trim() || trade.tradingviewLinks?.length);
                 const isWin = bundle.totalPnl >= 0;
@@ -132,7 +132,8 @@ const TradeLog = () => {
                       initial={{ opacity: 0, y: 5 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: Math.min(index * 0.025, 0.3), duration: 0.25 }}
-                      className="group transition-colors hover:bg-secondary/25"
+                      onClick={() => setJournalTradeId(trade.id)}
+                      className="group cursor-pointer transition-colors hover:bg-secondary/25"
                     >
                       <td className="relative px-6 py-4 whitespace-nowrap">
                         <span className={`absolute inset-y-3 left-0 w-0.5 rounded-r ${isWin ? "bg-profit" : "bg-loss"}`} />
@@ -148,7 +149,7 @@ const TradeLog = () => {
                             type="button"
                             variant="link"
                             size="sm"
-                            onClick={() => setExpandedKey(isExpanded ? null : bundle.key)}
+                            onClick={(e) => { e.stopPropagation(); setExpandedKey(isExpanded ? null : bundle.key); }}
                             className="mt-1 h-auto p-0 text-[10px] font-semibold uppercase text-primary"
                           >
                             <Layers className="mr-1.5 h-3 w-3" />
@@ -178,17 +179,16 @@ const TradeLog = () => {
                             type="button"
                             variant={hasJournal ? "secondary" : "outline"}
                             size="sm"
-                            onClick={() => setOpenJournalKey(isOpen ? null : bundle.key)}
+                            onClick={(e) => { e.stopPropagation(); setJournalTradeId(trade.id); }}
                             className="h-8 min-w-24 rounded text-[10px] font-semibold uppercase"
                           >
                             {hasJournal ? <BookOpen className="mr-1.5 h-3.5 w-3.5" /> : <PenLine className="mr-1.5 h-3.5 w-3.5" />}
                             {hasJournal ? "Journal" : "Write"}
-                            <ChevronDown className={`ml-1 h-3 w-3 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={() => navigate(`/trade/${trade.id}`)} aria-label={`View ${trade.asset} trade`}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={(e) => { e.stopPropagation(); navigate(`/trade/${trade.id}`); }} aria-label={`View ${trade.asset} trade`}>
                             <Eye className="h-3.5 w-3.5" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-loss" onClick={() => deleteTrade(trade.id)} aria-label={`Delete ${trade.asset} trade`}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-loss" onClick={(e) => { e.stopPropagation(); deleteTrade(trade.id); }} aria-label={`Delete ${trade.asset} trade`}>
                             <Trash2 className="h-3.5 w-3.5" />
                           </Button>
                         </div>
@@ -221,15 +221,6 @@ const TradeLog = () => {
                       ))}
                     </AnimatePresence>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.tr key={`${bundle.key}-journal`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-background/45">
-                          <td colSpan={7} className="border-y border-primary/20 px-6 py-6">
-                            <TradeJournalPanel trade={trade} />
-                          </td>
-                        </motion.tr>
-                      )}
-                    </AnimatePresence>
                   </Fragment>
                 );
               })}
@@ -241,6 +232,12 @@ const TradeLog = () => {
           <div className="flex h-40 items-center justify-center text-sm text-muted-foreground">No {filter === "all" ? "" : filter} positions found.</div>
         )}
       </section>
+
+      <TradeJournalDialog
+        trade={trades.find((t) => t.id === journalTradeId) ?? null}
+        open={Boolean(journalTradeId)}
+        onOpenChange={(o) => !o && setJournalTradeId(null)}
+      />
     </div>
   );
 };
