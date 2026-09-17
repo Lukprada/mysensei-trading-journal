@@ -1,6 +1,7 @@
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const ANALYZE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/analyze-trade-sensei`;
+const BRIEFING_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/daily-briefing`;
 
 interface StreamOptions {
   messages: ChatMessage[];
