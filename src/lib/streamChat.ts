@@ -1,6 +1,7 @@
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const ANALYZE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/analyze-trade-sensei`;
+const BRIEFING_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/daily-briefing`;
 
 interface StreamOptions {
   messages: ChatMessage[];
@@ -81,5 +82,39 @@ export async function streamSenseiChat({ messages, tradeContext, onDelta, onDone
     }
   }
 
+  onDone();
+}
+
+export async function streamDailyBriefing(context: string, onDelta: (c: string) => void, onDone: () => void, onError: (s: number) => void) {
+  const resp = await fetch(BRIEFING_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+    },
+    body: JSON.stringify({ context }),
+  });
+  if (!resp.ok || !resp.body) { onError(resp.status); return; }
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let i: number;
+    while ((i = buffer.indexOf("\n")) !== -1) {
+      let line = buffer.slice(0, i);
+      buffer = buffer.slice(i + 1);
+      if (line.endsWith("\r")) line = line.slice(0, -1);
+      if (!line.startsWith("data: ")) continue;
+      const jsonStr = line.slice(6).trim();
+      if (jsonStr === "[DONE]") continue;
+      try {
+        const content = JSON.parse(jsonStr).choices?.[0]?.delta?.content;
+        if (content) onDelta(content);
+      } catch { /* partial */ }
+    }
+  }
   onDone();
 }
