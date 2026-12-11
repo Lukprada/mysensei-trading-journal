@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -63,6 +64,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           cover_image_url?: string | null
@@ -97,6 +99,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           analysis_id: string
           author_name: string
@@ -129,6 +132,7 @@ export type Database = {
           id: string
           reactor_name: string | null
         }
+        ComputedFields: never
         Insert: {
           analysis_id: string
           created_at?: string
@@ -160,6 +164,7 @@ export type Database = {
           id: string
           viewer_ip: string | null
         }
+        ComputedFields: never
         Insert: {
           analysis_id: string
           created_at?: string
@@ -195,6 +200,7 @@ export type Database = {
           source: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           amount: number
@@ -235,6 +241,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -274,6 +281,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -302,6 +310,7 @@ export type Database = {
           display_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -348,6 +357,7 @@ export type Database = {
           tradingview_links: string[] | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           ai_critique?: string | null
