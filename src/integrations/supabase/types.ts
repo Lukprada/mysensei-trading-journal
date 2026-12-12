@@ -270,6 +270,95 @@ export type Database = {
         }
         Relationships: []
       }
+      macro_research_entries: {
+        Row: {
+          actual_response: string
+          asset_class: string
+          asset_symbol: string
+          created_at: string
+          entry_type: string
+          event_date: string | null
+          expected_response: string
+          horizon: string
+          id: string
+          invalidation_condition: string
+          notes: string
+          source_urls: string[]
+          thesis: string
+          title: string
+          topic: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actual_response?: string
+          asset_class?: string
+          asset_symbol?: string
+          created_at?: string
+          entry_type?: string
+          event_date?: string | null
+          expected_response?: string
+          horizon?: string
+          id?: string
+          invalidation_condition?: string
+          notes?: string
+          source_urls?: string[]
+          thesis?: string
+          title: string
+          topic?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          actual_response?: string
+          asset_class?: string
+          asset_symbol?: string
+          created_at?: string
+          entry_type?: string
+          event_date?: string | null
+          expected_response?: string
+          horizon?: string
+          id?: string
+          invalidation_condition?: string
+          notes?: string
+          source_urls?: string[]
+          thesis?: string
+          title?: string
+          topic?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      market_watchlist: {
+        Row: {
+          asset_class: string
+          created_at: string
+          display_name: string
+          id: string
+          symbol: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_class: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          symbol: string
+          user_id: string
+        }
+        Update: {
+          asset_class?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          symbol?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       myfxbook_credentials: {
         Row: {
           created_at: string
