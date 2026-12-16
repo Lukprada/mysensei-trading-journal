@@ -18,6 +18,7 @@ import AnalysisView from "./pages/AnalysisView";
 import MyfxbookSync from "./pages/MyfxbookSync";
 import Journal from "./pages/Journal";
 import QuantAnalytics from "./pages/QuantAnalytics";
+import MacroTerminal from "./pages/MacroTerminal";
 import PublicAnalysisView from "./pages/PublicAnalysisView";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
@@ -58,6 +59,7 @@ function AppRoutes() {
           <Route path="/myfxbook-sync" element={<MyfxbookSync />} />
           <Route path="/journal" element={<Journal />} />
           <Route path="/quant" element={<QuantAnalytics />} />
+          <Route path="/macro-terminal" element={<MacroTerminal />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AppLayout>
